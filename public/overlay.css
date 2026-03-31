@@ -1,0 +1,96 @@
+#discord-chat-overlay {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  max-height: 60vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#discord-chat-overlay.overlay--bottom {
+  top: auto;
+  bottom: 24px;
+  flex-direction: column;
+}
+
+#discord-chat-overlay.overlay--bg {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: none;
+  padding: 24px;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+#discord-chat-overlay.overlay--persist {
+  overflow-y: auto;
+  pointer-events: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+#discord-chat-overlay.overlay--persist::-webkit-scrollbar {
+  width: 4px;
+}
+
+#discord-chat-overlay.overlay--persist::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+.overlay-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 420px;
+  min-width: 0;
+  word-break: break-word;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: auto;
+}
+
+.overlay-message--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.overlay-message--exit {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.overlay-avatar {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 1px;
+}
+
+.overlay-avatar--placeholder {
+  display: inline-block;
+  background: #5865f2;
+}
+
+.overlay-sender {
+  font-weight: 700;
+  color: #5865f2;
+  white-space: nowrap;
+}
